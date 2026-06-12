@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishGuard</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="header">
+    <span class="logo">&#128737;</span>
+    <span class="brand">PhishGuard</span>
+  </div>
+
+  <div id="app">
+
+    <!-- Loading -->
+    <div id="loading" class="state">
+      <div class="spinner"></div>
+      <p>Analyzing page…</p>
+    </div>
+
+    <!-- Result -->
+    <div id="result" class="state hidden">
+
+      <div id="verdict-badge" class="verdict-badge">
+        <span id="verdict-icon"></span>
+        <span id="verdict-text"></span>
+      </div>
+
+      <!-- Confidence + Risk score -->
+      <div class="meta-row">
+        <div class="meta-item">
+          <span class="label">Confidence</span>
+          <span id="confidence-value" class="value"></span>
+        </div>
+        <div class="meta-item">
+          <span class="label">Risk Score</span>
+          <span id="score-value" class="value"></span>
+        </div>
+      </div>
+
+      <!-- Risk bar -->
+      <div class="score-bar-wrap">
+        <div id="score-bar" class="score-bar"></div>
+      </div>
+
+      <!-- URL -->
+      <div class="url-row">
+        <span id="url-display" class="url-display"></span>
+      </div>
+
+      <!-- ── THREAT BREAKDOWN ── -->
+      <div id="threat-breakdown" class="section hidden">
+        <div class="section-title">Threat Breakdown</div>
+        <div id="breakdown-bars"></div>
+        <p class="breakdown-note">Showing the top signals that drove this score.</p>
+      </div>
+
+      <!-- Suspicious flags -->
+      <div id="flags-section" class="flags-section hidden">
+        <p class="flags-title">Suspicious signals detected:</p>
+        <ul id="flags-list"></ul>
+      </div>
+
+      <!-- Feedback row -->
+      <div class="feedback-row">
+        <span class="feedback-label">Was this verdict correct?</span>
+        <button id="feedback-yes" class="feedback-btn yes" title="Yes, correct">&#10003; Yes</button>
+        <button id="feedback-no"  class="feedback-btn no"  title="No, wrong">&#10007; No</button>
+      </div>
+      <div id="feedback-thanks" class="feedback-thanks hidden">Thanks for the feedback!</div>
+
+      <!-- Details toggle -->
+      <button id="toggle-details" class="toggle-btn">Show full analysis &#9660;</button>
+
+      <!-- Collapsible details -->
+      <div id="details-panel" class="details-panel hidden">
+
+        <!-- Score breakdown -->
+        <div class="detail-section">
+          <div class="detail-title">Score Breakdown</div>
+          <div class="bd-row">
+            <span class="bd-label">ML model base score</span>
+            <span id="bd-ml-score" class="bd-val"></span>
+          </div>
+          <div id="bd-hard-rules"></div>
+          <div class="bd-row bd-final">
+            <span class="bd-label">Final risk score</span>
+            <span id="bd-final-score" class="bd-val"></span>
+          </div>
+        </div>
+
+        <!-- URL checks -->
+        <div class="detail-section">
+          <div class="detail-title">URL Analysis</div>
+          <ul id="url-checks-list" class="checks-list"></ul>
+        </div>
+
+        <!-- Page checks -->
+        <div id="page-checks-section" class="detail-section hidden">
+          <div class="detail-title">Page Analysis</div>
+          <ul id="page-checks-list" class="checks-list"></ul>
+        </div>
+
+        <div id="no-page-data" class="no-page-note hidden">
+          Page analysis not available — content script did not load on this page.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Error -->
+    <div id="error-state" class="state hidden">
+      <div class="error-icon">&#9888;</div>
+      <p id="error-message" class="error-message"></p>
+      <p class="error-hint">Make sure the Python backend is running:<br/>
+        <code>uvicorn app:app --port 8000</code>
+      </p>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <a id="check-again" href="#">Re-check this page</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

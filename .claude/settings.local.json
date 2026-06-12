@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\hp\\\\Desktop\\\\school project\\\\phishing-detector\" -Recurse -Force)",
+      "Bash(Select-Object FullName)",
+      "Bash(Sort-Object FullName)",
+      "Bash(python -c \"import sklearn, numpy, pandas; print\\('deps ok'\\)\")",
+      "Bash(pip install *)"
+    ]
+  }
+}
